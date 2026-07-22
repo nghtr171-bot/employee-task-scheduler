@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold"><i class="bi bi-clipboard-check me-2"></i>Quản lý Công việc</h4>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+        <i class="bi bi-plus-lg me-1"></i>Thêm công việc
+    </button>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>ID</th><th>Tên công việc</th><th>Mô tả</th><th>Mức độ ưu tiên</th><th>Hành động</th></tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <td>{{ task.id }}</td>
+                    <td class="fw-bold">{{ task.title }}</td>
+                    <td>{{ task.description }}</td>
+                    <td>
+                        <span class="badge {% if task.priority == 'Cao' %}bg-danger{% elif task.priority == 'Vừa' %}bg-warning text-dark{% else %}bg-info{% endif %}">
+                            {{ task.priority }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/task/delete/{{ task.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Xác nhận xóa?')">
+                            <i class="bi bi-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-3">Chưa có công việc nào</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm Công Việc -->
+<div class="modal fade" id="addTaskModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="/task/add" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm Công Việc Mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label">Tên công việc</label><input type="text" name="title" class="form-control" required></div>
+                    <div class="mb-3"><label class="form-label">Mô tả chi tiết</label><textarea name="description" class="form-control" rows="3"></textarea></div>
+                    <div class="mb-3">
+                        <label class="form-label">Độ ưu tiên</label>
+                        <select name="priority" class="form-select">
+                            <option value="Thấp">Thấp</option>
+                            <option value="Vừa" selected>Vừa</option>
+                            <option value="Cao">Cao</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-primary">Lưu công việc</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
